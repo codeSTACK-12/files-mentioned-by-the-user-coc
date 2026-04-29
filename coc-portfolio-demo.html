@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>⚔️ Your Village — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#FFD700;
+  --gold2:#FFA500;
+  --gold3:#8B6914;
+  --brown:#4a2c0a;
+  --brown2:#6b3d12;
+  --brown3:#2d1a06;
+  --green:#2d5a1b;
+  --green2:#3d7a25;
+  --green3:#5aab35;
+  --sky:#87CEEB;
+  --sky2:#b8e4f7;
+  --red:#c0392b;
+  --red2:#e74c3c;
+  --blue:#1a5fa8;
+  --blue2:#2980b9;
+  --stone:#8a8a8a;
+  --stone2:#b0b0b0;
+  --cream:#fff8e7;
+  --shadow: 0 4px 0 rgba(0,0,0,0.4);
+  --shadow-gold: 0 0 20px rgba(255,215,0,0.5);
+  --font-title: 'Lilita One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--font-body);
+  background: var(--green);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E⚔️%3C/text%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* ══ GRASS BACKGROUND ══ */
+.grass-bg{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 20% 80%, #1e4012 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, #4a7a2a 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, #2d5a1b 0%, #1a3a0d 100%);
+}
+.grass-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 10% 90%, rgba(90,171,53,0.3) 0%, transparent 30%),
+    radial-gradient(circle at 90% 10%, rgba(90,171,53,0.2) 0%, transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(45,90,27,0.4) 0%, transparent 60%);
+}
+
+.grass-decor{position:fixed;z-index:-1;pointer-events:none;font-size:2rem;animation:sway 3s ease-in-out infinite alternate;}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:linear-gradient(180deg,#4a2c0a 0%,#6b3d12 60%,#4a2c0a 100%);
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 4px 20px rgba(0,0,0,0.6);
+  padding:0.6rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topbar-logo{
+  font-family:var(--font-title);
+  font-size:1.6rem;
+  color:var(--gold);
+  text-shadow:2px 2px 0 var(--gold3),0 0 20px rgba(255,215,0,0.6);
+  letter-spacing:0.05em;
+}
+.topbar-gems{
+  display:flex;align-items:center;gap:0.4rem;
+  background:rgba(0,0,0,0.3);
+  border:2px solid var(--gold3);
+  border-radius:20px;padding:0.3rem 0.8rem;
+}
+.gem{font-size:1.3rem;animation:gemPulse 2s ease-in-out infinite;}
+@keyframes gemPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4) drop-shadow(0 0 8px #a855f7)}}
+.gem-count{font-family:var(--font-title);color:var(--gold);font-size:1rem;}
+
+.nav-pills{display:flex;gap:0.6rem;}
+.nav-pill{
+  font-family:var(--font-title);
+  font-size:0.8rem;
+  background:linear-gradient(180deg,#8B6914,#5a4010);
+  color:var(--gold);
+  border:2px solid var(--gold3);
+  border-radius:8px;padding:0.35rem 0.9rem;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 3px 0 #2d1a06;
+  transition:all 0.1s;
+  display:inline-block;
+}
+.nav-pill:hover{transform:translateY(-2px);box-shadow:0 5px 0 #2d1a06;color:#fff;background:linear-gradient(180deg,#c9a020,#8B6914);}
+.nav-pill:active{transform:translateY(2px);box-shadow:0 1px 0 #2d1a06;}
+
+
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6rem 2rem 3rem;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+
+
+.cloud{
+  position:absolute;
+  background:rgba(255,255,255,0.85);
+  border-radius:50px;
+  filter:blur(1px);
+  animation:cloudMove linear infinite;
+}
+.cloud::before,.cloud::after{
+  content:'';position:absolute;
+  background:rgba(255,255,255,0.85);
+  border-radius:50%;
+}
+@keyframes cloudMove{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+
+
+.townhall{
+  margin:0 auto 1.5rem;
+  font-size:7rem;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.hero-name{
+  font-family:var(--font-title);
+  font-size:clamp(2.5rem,6vw,5rem);
+  color:var(--gold);
+  text-shadow:3px 3px 0 var(--gold3),5px 5px 0 rgba(0,0,0,0.3),0 0 40px rgba(255,215,0,0.4);
+  line-height:1.1;margin-bottom:0.5rem;
+}
+.hero-tag{
+  display:inline-block;
+  background:linear-gradient(180deg,#1a5fa8,#0d3d70);
+  border:3px solid #4a9fd4;
+  border-radius:12px;
+  padding:0.3rem 1.2rem;
+  font-family:var(--font-title);
+  color:#fff;font-size:1rem;
+  letter-spacing:0.1em;
+  margin-bottom:1rem;
+  box-shadow:0 4px 0 #061f38;
+}
+.hero-desc{
+  color:var(--cream);
+  font-size:1.1rem;
+  max-width:520px;margin:0 auto 2rem;
+  text-shadow:1px 1px 3px rgba(0,0,0,0.8);
+  font-weight:600;
+}
+
+
+.coc-btn{
+  display:inline-block;
+  font-family:var(--font-title);
+  font-size:1.1rem;
+  background:linear-gradient(180deg,#FFD700 0%,#FFA500 50%,#e68a00 100%);
+  color:var(--brown3);
+  border:3px solid #b8860b;
+  border-radius:14px;
+  padding:0.8rem 2rem;
+  cursor:pointer;
+  box-shadow:0 6px 0 #7a5800, var(--shadow-gold);
+  transition:all 0.12s;
+  text-decoration:none;
+  letter-spacing:0.05em;
+  position:relative;overflow:hidden;
+}
+.coc-btn::before{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:rgba(255,255,255,0.3);transform:skewX(-20deg);
+  animation:shine 2.5s ease-in-out infinite;
+}
+@keyframes shine{0%,100%{left:-60%}50%{left:120%}}
+.coc-btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #7a5800,var(--shadow-gold);}
+.coc-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a5800;}
+
+.coc-btn-red{
+  background:linear-gradient(180deg,#e74c3c 0%,#c0392b 100%);
+  color:#fff;border-color:#8b1a1a;
+  box-shadow:0 6px 0 #5a0f0f;
+}
+.coc-btn-red:hover{box-shadow:0 9px 0 #5a0f0f;}
+.coc-btn-red:active{box-shadow:0 2px 0 #5a0f0f;}
+
+.coc-btn-blue{
+  background:linear-gradient(180deg,#2980b9 0%,#1a5fa8 100%);
+  color:#fff;border-color:#0d3d70;
+  box-shadow:0 6px 0 #061f38;
+}
+.coc-btn-blue:hover{box-shadow:0 9px 0 #061f38;}
+
+.section{padding:4rem 2rem 3rem;}
+.section-inner{max-width:1100px;margin:0 auto;}
+
+
+.panel{
+  background:linear-gradient(180deg,#8B6914 0%,#6b4e10 30%,#5a3d0c 70%,#4a2c0a 100%);
+  border:5px solid var(--gold);
+  border-radius:20px;
+  padding:2rem;
+  box-shadow:0 8px 0 #2d1a06, inset 0 2px 0 rgba(255,215,0,0.3);
+  position:relative;
+}
+.panel::before{
+  content:'';position:absolute;inset:6px;
+  border:2px solid rgba(255,215,0,0.2);
+  border-radius:14px;pointer-events:none;
+}
+
+.panel::after{
+  content:'⬡ ⬡';
+  position:absolute;top:0.5rem;right:0.8rem;
+  color:rgba(255,215,0,0.4);font-size:0.7rem;letter-spacing:4px;
+}
+
+.panel-title{
+  font-family:var(--font-title);
+  font-size:1.8rem;
+  color:var(--gold);
+  text-shadow:2px 2px 0 var(--gold3);
+  text-align:center;
+  margin-bottom:0.3rem;
+  letter-spacing:0.05em;
+}
+.panel-sub{
+  text-align:center;
+  color:#d4a830;
+  font-size:0.85rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:1.5rem;
+}
+.gold-divider{
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:1rem 0 1.5rem;
+  border-radius:2px;
+}
+
+.troop-card{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:1.5rem;align-items:start;
+}
+.troop-avatar{
+  width:120px;height:120px;
+  background:linear-gradient(135deg,#1a5fa8,#0d3d70);
+  border:4px solid var(--gold);
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  box-shadow:0 6px 0 #061f38, inset 0 2px 0 rgba(255,255,255,0.1);
+  flex-shrink:0;
+  animation:float 4s ease-in-out infinite;
+}
+.troop-stats{flex:1;}
+.troop-name{
+  font-family:var(--font-title);
+  color:var(--gold);font-size:1.5rem;
+  text-shadow:2px 2px 0 var(--gold3);
+  margin-bottom:0.3rem;
+}
+.troop-level{
+  display:inline-block;
+  background:linear-gradient(180deg,#1a5fa8,#0d3d70);
+  border:2px solid #4a9fd4;border-radius:8px;
+  color:#fff;font-family:var(--font-title);font-size:0.75rem;
+  padding:0.15rem 0.5rem;margin-bottom:0.7rem;
+}
+.troop-desc{
+  color:var(--cream);
+  font-size:0.95rem;line-height:1.6;
+  text-shadow:1px 1px 2px rgba(0,0,0,0.5);
+}
+.stat-row{
+  display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;
+}
+.stat-badge{
+  background:rgba(0,0,0,0.4);
+  border:2px solid rgba(255,215,0,0.3);
+  border-radius:10px;
+  padding:0.3rem 0.7rem;
+  font-size:0.8rem;
+  color:var(--cream);
+  font-weight:700;
+}
+.stat-badge span{color:var(--gold);}
+
+.buildings-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.2rem;
+}
+.building-card{
+  background:linear-gradient(180deg,#4a2c0a,#2d1a06);
+  border:3px solid var(--gold3);
+  border-radius:16px;
+  padding:1.2rem;
+  cursor:pointer;
+  transition:all 0.15s;
+  position:relative;overflow:hidden;
+  box-shadow:0 5px 0 #1a0d00;
+}
+.building-card:hover{
+  transform:translateY(-5px) scale(1.02);
+  border-color:var(--gold);
+  box-shadow:0 10px 0 #1a0d00, var(--shadow-gold);
+}
+.building-card:active{transform:translateY(2px);box-shadow:0 2px 0 #1a0d00;}
+
+.building-card::before{
+  content:'✨';
+  position:absolute;top:0.4rem;right:0.6rem;
+  font-size:1rem;opacity:0;
+  transition:opacity 0.2s;
+}
+.building-card:hover::before{opacity:1;}
+
+.building-icon{
+  font-size:3.5rem;text-align:center;
+  margin-bottom:0.8rem;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  display:block;
+}
+.building-name{
+  font-family:var(--font-title);
+  color:var(--gold);font-size:1.2rem;
+  text-shadow:1px 1px 0 var(--gold3);
+  margin-bottom:0.3rem;
+}
+.building-type{
+  display:inline-block;
+  background:rgba(255,215,0,0.15);
+  border:1px solid rgba(255,215,0,0.3);
+  border-radius:6px;
+  color:#d4a830;font-size:0.7rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.15rem 0.5rem;
+  margin-bottom:0.6rem;font-weight:700;
+}
+.building-desc{color:#c8a882;font-size:0.88rem;line-height:1.5;}
+.building-lv{
+  margin-top:0.8rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.lv-bar-bg{
+  flex:1;height:8px;
+  background:rgba(0,0,0,0.5);
+  border-radius:4px;overflow:hidden;
+  border:1px solid rgba(255,215,0,0.2);
+}
+.lv-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));
+  border-radius:4px;
+  animation:fillBar 1.5s ease-out forwards;
+}
+@keyframes fillBar{from{width:0}}
+.lv-text{font-size:0.72rem;color:var(--gold);font-weight:800;white-space:nowrap;}
+
+.upgrade-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1rem;
+}
+.upgrade-item{
+  background:rgba(0,0,0,0.35);
+  border:2px solid rgba(255,215,0,0.2);
+  border-radius:12px;padding:1rem;
+  text-align:center;
+  transition:all 0.2s;cursor:default;
+}
+.upgrade-item:hover{
+  border-color:var(--gold);
+  background:rgba(0,0,0,0.5);
+  transform:translateY(-3px);
+}
+.upgrade-emoji{font-size:2.5rem;margin-bottom:0.5rem;display:block;}
+.upgrade-name{
+  font-family:var(--font-title);
+  color:var(--gold);font-size:0.95rem;
+  text-shadow:1px 1px 0 var(--gold3);
+  margin-bottom:0.5rem;
+}
+.upgrade-stars{
+  display:flex;justify-content:center;gap:3px;margin-bottom:0.5rem;
+}
+.star{font-size:1rem;}
+.star.filled{color:var(--gold);filter:drop-shadow(0 0 4px rgba(255,215,0,0.8));}
+.star.empty{color:rgba(255,215,0,0.2);}
+.upgrade-level{
+  font-size:0.72rem;
+  color:#c8a882;font-weight:700;
+  background:rgba(0,0,0,0.3);
+  border-radius:6px;padding:0.2rem 0.5rem;
+  display:inline-block;
+}
+
+.castle-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;align-items:start;
+}
+.castle-info{
+  display:flex;flex-direction:column;gap:1rem;
+}
+.clan-tag-item{
+  display:flex;align-items:center;gap:0.8rem;
+  background:rgba(0,0,0,0.3);
+  border:2px solid rgba(255,215,0,0.2);
+  border-radius:12px;padding:0.8rem 1rem;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.clan-tag-item:hover{border-color:var(--gold);transform:translateX(4px);}
+.clan-tag-icon{font-size:1.5rem;}
+.clan-tag-text{color:var(--cream);font-size:0.9rem;font-weight:700;}
+.clan-tag-text small{display:block;color:#c8a882;font-size:0.75rem;font-weight:400;}
+
+.contact-form-coc{display:flex;flex-direction:column;gap:0.8rem;}
+.coc-label{
+  font-family:var(--font-title);
+  color:var(--gold);font-size:0.8rem;
+  letter-spacing:0.1em;margin-bottom:0.2rem;
+  display:block;
+}
+.coc-input{
+  width:100%;
+  background:rgba(0,0,0,0.5);
+  border:2px solid var(--gold3);
+  border-radius:10px;
+  padding:0.7rem 1rem;
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:0.95rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.coc-input:focus{border-color:var(--gold);box-shadow:0 0 12px rgba(255,215,0,0.2);}
+.coc-textarea{resize:vertical;min-height:100px;}
+.form-success{
+  display:none;text-align:center;
+  font-family:var(--font-title);
+  color:var(--gold);font-size:1.1rem;
+  padding:1rem;
+  background:rgba(0,0,0,0.3);
+  border-radius:12px;
+  border:2px solid var(--gold3);
+}
+.trophy-bar{
+  background:linear-gradient(90deg,#4a2c0a,#6b3d12,#4a2c0a);
+  border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:center;gap:3rem;
+  overflow:hidden;
+  position:relative;
+}
+.trophy-item{
+  display:flex;align-items:center;gap:0.5rem;
+  font-family:var(--font-title);color:var(--cream);
+  font-size:0.95rem;
+}
+.trophy-item .ti{font-size:1.3rem;}
+
+footer{
+  background:linear-gradient(180deg,#2d1a06,#1a0d00);
+  border-top:4px solid var(--gold3);
+  padding:2rem;text-align:center;
+}
+footer p{color:#c8a882;font-size:0.85rem;font-weight:600;}
+footer .f-logo{
+  font-family:var(--font-title);
+  color:var(--gold);font-size:1.5rem;
+  text-shadow:2px 2px 0 var(--gold3);
+  margin-bottom:0.5rem;
+}
+
+.notif{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:linear-gradient(180deg,#6b3d12,#4a2c0a);
+  border:3px solid var(--gold);border-radius:16px;
+  padding:1rem 1.5rem;
+  font-family:var(--font-title);color:var(--gold);
+  font-size:1rem;
+  box-shadow:0 6px 0 #1a0d00, var(--shadow-gold);
+  transform:translateX(200%);
+  transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  max-width:280px;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.notif.show{transform:translateX(0);}
+
+@keyframes attack{
+  0%{transform:scale(1)}25%{transform:scale(0.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}
+}
+.attack-anim{animation:attack 0.3s ease-out;}
+
+@media(max-width:700px){
+  .topbar{padding:0.5rem 1rem;}
+  .topbar-logo{font-size:1.1rem;}
+  .nav-pills{gap:0.3rem;}
+  .nav-pill{font-size:0.65rem;padding:0.25rem 0.5rem;}
+  .troop-card{grid-template-columns:1fr;text-align:center;}
+  .troop-avatar{margin:0 auto;}
+  .castle-grid{grid-template-columns:1fr;}
+  .trophy-bar{gap:1rem;flex-wrap:wrap;}
+  .hero-cta-row{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+
+<div class="grass-bg"></div>
+<div class="grass-decor" style="left:5%;top:30%;animation-delay:0s;animation-duration:2.5s">🌳</div>
+<div class="grass-decor" style="left:90%;top:20%;animation-delay:0.5s;animation-duration:3.5s">🌲</div>
+<div class="grass-decor" style="left:15%;bottom:20%;animation-delay:1s;animation-duration:2s">🌿</div>
+<div class="grass-decor" style="right:8%;bottom:30%;animation-delay:0.3s;animation-duration:4s">🌳</div>
+
+<div class="cloud" style="width:120px;height:40px;top:15%;animation-duration:25s;animation-delay:0s;opacity:0.7">
+  <div style="width:70px;height:55px;border-radius:50%;top:-30px;left:25px;position:absolute;background:rgba(255,255,255,0.85)"></div>
+  <div style="width:50px;height:40px;border-radius:50%;top:-20px;left:55px;position:absolute;background:rgba(255,255,255,0.85)"></div>
+</div>
+<div class="cloud" style="width:90px;height:30px;top:25%;animation-duration:35s;animation-delay:-15s;opacity:0.5">
+  <div style="width:55px;height:40px;border-radius:50%;top:-22px;left:15px;position:absolute;background:rgba(255,255,255,0.85)"></div>
+</div>
+
+<nav class="topbar">
+  <span class="topbar-logo">⚔️ YourName.gg</span>
+  <div class="nav-pills">
+    <a href="#about" class="nav-pill">🏰 Base</a>
+    <a href="#projects" class="nav-pill">🏗️ Buildings</a>
+    <a href="#skills" class="nav-pill">⚡ Troops</a>
+    <a href="#contact" class="nav-pill">🏆 Clan</a>
+  </div>
+  <div class="topbar-gems">
+    <span class="gem">💎</span>
+    <span class="gem-count" id="gemCount">1,250</span>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="townhall">🏰</div>
+  <h1 class="hero-name">YOUR NAME</h1>
+  <div class="hero-tag">#PORTFOLIO2026</div>
+  <p class="hero-desc">
+    Town Hall Level 14 · Full-Stack Developer<br>
+    Defending the realm with clean code & creative design
+  </p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;" class="hero-cta-row">
+    <a href="#projects" class="coc-btn">⚔️ View My Base</a>
+    <a href="#contact" class="coc-btn coc-btn-blue">🏆 Join My Clan</a>
+  </div>
+</section>
+
+<div class="trophy-bar">
+  <div class="trophy-item"><span class="ti">🏆</span> 4,820 Trophies</div>
+  <div class="trophy-item"><span class="ti">⚔️</span> 340 Wins</div>
+  <div class="trophy-item"><span class="ti">🌟</span> Legend League</div>
+  <div class="trophy-item"><span class="ti">🔥</span> 5 Years XP</div>
+  <div class="trophy-item"><span class="ti">👥</span> Open to Clans</div>
+</div>
+
+
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="panel">
+      <p class="panel-title">⚔️ Troop Profile</p>
+      <p class="panel-sub">About the Champion</p>
+      <div class="gold-divider"></div>
+      <div class="troop-card">
+        <div class="troop-avatar">👨‍💻</div>
+        <div class="troop-stats">
+          <div class="troop-name">YOUR NAME</div>
+          <div class="troop-level">⭐ Town Hall 14 · Full-Stack Dev</div>
+          <p class="troop-desc">
+            A seasoned developer with a passion for building epic digital experiences. 
+            Specializing in crafting scalable applications, pixel-perfect UIs, and slaying bugs before they slay you.
+            Currently accepting raid invitations and open to new challenges across the kingdom!
+          </p>
+          <div class="stat-row">
+            <div class="stat-badge">⚡ DPS <span>9,999</span></div>
+            <div class="stat-badge">❤️ HP <span>MAX</span></div>
+            <div class="stat-badge">🏃 Speed <span>Fast</span></div>
+            <div class="stat-badge">🎯 Fav Target <span>Any</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="panel">
+      <p class="panel-title">🏗️ Village Buildings</p>
+      <p class="panel-sub">My Projects</p>
+      <div class="gold-divider"></div>
+      <div class="buildings-grid">
+
+        <div class="building-card" onclick="showNotif('🏆 Inspecting Town Hall...')">
+          <span class="building-icon">🏰</span>
+          <div class="building-name">Project Alpha</div>
+          <span class="building-type">Web App</span>
+          <p class="building-desc">A powerful full-stack web application that defends user data and attacks bad UX with precision strikes.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:90%"></div></div>
+            <span class="lv-text">Lv.MAX</span>
+          </div>
+        </div>
+
+        <div class="building-card" onclick="showNotif('⚡ Charging cannon...')">
+          <span class="building-icon">💻</span>
+          <div class="building-name">Project Beta</div>
+          <span class="building-type">Mobile App</span>
+          <p class="building-desc">A cross-platform mobile experience that fires rapid updates at lightning speed across all devices.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:75%"></div></div>
+            <span class="lv-text">Lv.15</span>
+          </div>
+        </div>
+
+        <div class="building-card" onclick="showNotif('🛡️ Activating shield...')">
+          <span class="building-icon">🎨</span>
+          <div class="building-name">Project Gamma</div>
+          <span class="building-type">UI / Design</span>
+          <p class="building-desc">A visually stunning design system built to withstand any enemy and scale across the entire kingdom.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:85%"></div></div>
+            <span class="lv-text">Lv.18</span>
+          </div>
+        </div>
+
+        <div class="building-card" onclick="showNotif('🔮 Brewing spells...')">
+          <span class="building-icon">🤖</span>
+          <div class="building-name">Project Delta</div>
+          <span class="building-type">AI / ML</span>
+          <p class="building-desc">An intelligent machine learning pipeline that predicts enemy movements before they even know they're attacking.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:60%"></div></div>
+            <span class="lv-text">Lv.12</span>
+          </div>
+        </div>
+
+        <div class="building-card" onclick="showNotif('⚙️ Researching upgrades...')">
+          <span class="building-icon">🔧</span>
+          <div class="building-name">Project Epsilon</div>
+          <span class="building-type">Dev Tools</span>
+          <p class="building-desc">An internal tool that automates the boring raids so the team can focus on legendary battles.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:70%"></div></div>
+            <span class="lv-text">Lv.14</span>
+          </div>
+        </div>
+
+        <div class="building-card" onclick="showNotif('🌐 Expanding territory...')">
+          <span class="building-icon">🌐</span>
+          <div class="building-name">Project Zeta</div>
+          <span class="building-type">API / Backend</span>
+          <p class="building-desc">A blazing fast REST API fortress with walls so thick, no unauthorized request has ever breached the gates.</p>
+          <div class="building-lv">
+            <div class="lv-bar-bg"><div class="lv-bar-fill" style="width:80%"></div></div>
+            <span class="lv-text">Lv.16</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="panel">
+      <p class="panel-title">⚡ Army Camp</p>
+      <p class="panel-sub">Skills & Technologies</p>
+      <div class="gold-divider"></div>
+      <div class="upgrade-grid">
+
+        <div class="upgrade-item" onclick="showNotif('⚡ Barbarian King ability activated!')">
+          <span class="upgrade-emoji">⚛️</span>
+          <div class="upgrade-name">React / Next.js</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+          </div>
+          <span class="upgrade-level">MAX LEVEL</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('🐍 Python troops deployed!')">
+          <span class="upgrade-emoji">🐍</span>
+          <div class="upgrade-name">Python</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 4 / 5</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('📦 Node.js cargo loaded!')">
+          <span class="upgrade-emoji">📦</span>
+          <div class="upgrade-name">Node.js</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 4 / 5</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('🗄️ Database fortress secured!')">
+          <span class="upgrade-emoji">🗄️</span>
+          <div class="upgrade-name">PostgreSQL</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 3 / 5</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('🐳 Docker whale spotted!')">
+          <span class="upgrade-emoji">🐳</span>
+          <div class="upgrade-name">Docker / DevOps</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 4 / 5</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('🎨 Design walls reinforced!')">
+          <span class="upgrade-emoji">🎨</span>
+          <div class="upgrade-name">UI/UX Design</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+          </div>
+          <span class="upgrade-level">MAX LEVEL</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('☁️ Cloud powers activated!')">
+          <span class="upgrade-emoji">☁️</span>
+          <div class="upgrade-name">AWS / Cloud</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 3 / 5</span>
+        </div>
+
+        <div class="upgrade-item" onclick="showNotif('📱 Mobile raid launched!')">
+          <span class="upgrade-emoji">📱</span>
+          <div class="upgrade-name">React Native</div>
+          <div class="upgrade-stars">
+            <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span>
+          </div>
+          <span class="upgrade-level">Level 4 / 5</span>
+        </div>
+
+      </div>
+
+      <div class="gold-divider" style="margin-top:1.5rem"></div>
+      <div style="text-align:center">
+        <button class="coc-btn" onclick="showNotif('🔬 Research Lab: Upgrading all troops! ⏱ 7d 14h 22m remaining...')">
+          🔬 Research Lab — Upgrade All
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="panel">
+      <p class="panel-title">🏆 Clan Castle</p>
+      <p class="panel-sub">Join My Clan — Let's Work Together</p>
+      <div class="gold-divider"></div>
+      <div class="castle-grid">
+        <div class="castle-info">
+          <a href="mailto:you@email.com" class="clan-tag-item">
+            <span class="clan-tag-icon">✉️</span>
+            <div class="clan-tag-text">
+              you@email.com
+              <small>Send a war message</small>
+            </div>
+          </a>
+          <a href="https://linkedin.com" class="clan-tag-item" target="_blank">
+            <span class="clan-tag-icon">💼</span>
+            <div class="clan-tag-text">
+              LinkedIn Profile
+              <small>Alliance headquarters</small>
+            </div>
+          </a>
+          <a href="https://github.com" class="clan-tag-item" target="_blank">
+            <span class="clan-tag-icon">🐙</span>
+            <div class="clan-tag-text">
+              GitHub Repos
+              <small>Inspect my base layout</small>
+            </div>
+          </a>
+          <a href="#" class="clan-tag-item">
+            <span class="clan-tag-icon">🐦</span>
+            <div class="clan-tag-text">
+              Twitter / X
+              <small>Global chat</small>
+            </div>
+          </a>
+          <div style="text-align:center;margin-top:0.5rem;">
+            <span style="color:#c8a882;font-size:0.85rem;font-weight:700;">⏰ Response time: &lt; 24h · Always recruiting!</span>
+          </div>
+        </div>
+
+        <div>
+          <form class="contact-form-coc" id="cocForm">
+            <div>
+              <label class="coc-label">👤 Your Name</label>
+              <input class="coc-input" type="text" placeholder="Barbarian King" required/>
+            </div>
+            <div>
+              <label class="coc-label">✉️ Email Address</label>
+              <input class="coc-input" type="email" placeholder="chief@clashofclans.com" required/>
+            </div>
+            <div>
+              <label class="coc-label">📜 Your Message</label>
+              <textarea class="coc-input coc-textarea" placeholder="Request to join clan / propose a raid..." required></textarea>
+            </div>
+            <button type="submit" class="coc-btn" style="width:100%;font-size:1rem;">
+              ⚔️ Request to Join Clan!
+            </button>
+            <div class="form-success" id="formSuccess">
+              🏆 Request Sent! Your clan invitation is on the way. Get ready to raid! 🎉
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="f-logo">⚔️ YourName.gg</div>
+  <p>© 2026 · Town Hall 14 · All Rights Reserved · #PORTFOLIO2026</p>
+  <p style="margin-top:0.4rem;font-size:0.78rem;">Built with 💎 Gems & ☕ Coffee · Not affiliated with Supercell</p>
+</footer>
+
+
+<div class="notif" id="notif">
+  <span id="notifIcon">🏆</span>
+  <span id="notifText">Achievement unlocked!</span>
+</div>
+
+<script>
+// Notification system
+function showNotif(msg){
+  const n=document.getElementById('notif');
+  const [icon,...rest]=msg.split(' ');
+  document.getElementById('notifIcon').textContent=icon;
+  document.getElementById('notifText').textContent=rest.join(' ');
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t=setTimeout(()=>n.classList.remove('show'),3000);
+}
+
+// Gem counter sparkle on click
+document.querySelector('.topbar-gems').addEventListener('click',function(){
+  const el=document.getElementById('gemCount');
+  let cur=parseInt(el.textContent.replace(',',''));
+  cur+=Math.floor(Math.random()*50+10);
+  el.textContent=cur.toLocaleString();
+  showNotif('💎 Free gems collected! Lucky you!');
+  this.classList.add('attack-anim');
+  setTimeout(()=>this.classList.remove('attack-anim'),400);
+});
+
+document.querySelectorAll('.building-card').forEach(c=>{
+  c.addEventListener('click',function(){
+    this.classList.add('attack-anim');
+    setTimeout(()=>this.classList.remove('attack-anim'),300);
+  });
+});
+
+
+document.querySelectorAll('.upgrade-item').forEach(c=>{
+  c.addEventListener('click',function(){
+    this.classList.add('attack-anim');
+    setTimeout(()=>this.classList.remove('attack-anim'),300);
+  });
+});
+
+
+document.getElementById('cocForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('formSuccess').style.display='block';
+  this.reset();
+  showNotif('🏆 Clan request sent! Welcome, Chief!');
+  setTimeout(()=>document.getElementById('formSuccess').style.display='none',5000);
+});
+
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.lv-bar-fill').forEach(b=>b.style.width=b.style.width);
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.panel').forEach(p=>observer.observe(p));
+
+
+function animateCount(el,target,duration=1500){
+  const start=Date.now();
+  const step=()=>{
+    const progress=Math.min((Date.now()-start)/duration,1);
+    const ease=1-Math.pow(1-progress,3);
+    el.textContent=Math.floor(ease*target).toLocaleString();
+    if(progress<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+window.addEventListener('load',()=>{
+  animateCount(document.getElementById('gemCount'),1250);
+  setTimeout(()=>showNotif('🏰 Welcome to the Village, Chief!'),1200);
+});
+
+
+const sections=document.querySelectorAll('section[id], .trophy-bar');
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY;
+  document.querySelectorAll('.nav-pill').forEach(pill=>{
+    const target=document.querySelector(pill.getAttribute('href'));
+    if(target){
+      const top=target.offsetTop-100;
+      const bottom=top+target.offsetHeight;
+      if(scrollY>=top&&scrollY<bottom){
+        pill.style.background='linear-gradient(180deg,#FFD700,#FFA500)';
+        pill.style.color='#2d1a06';
+      } else {
+        pill.style.background='';
+        pill.style.color='';
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
